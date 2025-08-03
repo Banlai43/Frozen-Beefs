@@ -8,7 +8,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
-    // ตรวจสอบข้อมูลเบื้องต้น
     if (empty($username) || empty($email) || empty($password)) {
         $_SESSION['error_message'] = "กรุณากรอกข้อมูลให้ครบทุกช่อง";
         header("Location: register.php");
@@ -20,8 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: register.php");
         exit();
     }
-    
-    // ตรวจสอบว่ามีอีเมลนี้ในระบบแล้วหรือยัง
+    // ตรวจสอบอีเมลนี้ในระบบแล้วหรือยัง
     $stmt = $connect->prepare("SELECT id FROM users WHERE email = ?");
     $stmt->bind_param("s", $email);
     $stmt->execute();
@@ -33,11 +31,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         exit();
     }
     $stmt->close();
-
-    // เข้ารหัสผ่านด้วย Argon2ID (ตรงตามรูปแบบในรูปภาพของคุณ)
     $hashed_password = password_hash($password, PASSWORD_ARGON2ID);
-
-    // บันทึกข้อมูลลงฐานข้อมูล
+    // บันทึกข้อมูลลง DB
     $stmt = $connect->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
     $stmt->bind_param("sss", $username, $email, $hashed_password);
 

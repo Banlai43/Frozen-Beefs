@@ -1,6 +1,6 @@
 <?php
 $lang = [
-    // Navigation
+    //Navigation
     'home' => 'หน้าแรก',
     'products' => 'สินค้า',
     'contact_us' => 'ติดต่อเรา',
@@ -8,13 +8,13 @@ $lang = [
     'login' => 'เข้าสู่ระบบ',
     'admin_login' => 'สำหรับผู้ดูแล',
 
-    // Hero Section
-    'hero_title' => 'ที่สุดแห่งคุณภาพเนื้อวัวแช่แข็ง เพื่อการส่งออก',
+    //Index Page
+    'hero_title' => 'ที่สุดแห่งคุณภาพเนื้อวัวแช่แข็ง เพื่อความสดใหม่ระดับพรีเมียม',
     'hero_subtitle' => 'เราคัดสรรเนื้อวัวเกรดพรีเมียมจากฟาร์มที่ได้มาตรฐานสากล ผ่านกระบวนการแช่แข็งทันสมัย คงความสดใหม่และรสชาติอันเป็นเลิศ',
     'view_products' => 'ดูสินค้าทั้งหมด',
 
-    // Index - Quality Section
-    'quality_title' => 'ทำไมต้องเลือก Prime Beef Export?',
+    //Quality Section
+    'quality_title' => 'ทำไมต้องเลือก Frozen Beef?',
     'quality_1_title' => 'แหล่งที่มาคุณภาพ',
     'quality_1_desc' => 'เนื้อวัวของเรามาจากฟาร์มที่ได้รับการรับรองมาตรฐานการเลี้ยงดูระดับโลก เพื่อให้มั่นใจในคุณภาพและสุขอนามัยที่ดีที่สุด',
     'quality_2_title' => 'กระบวนการแช่แข็งทันสมัย',
@@ -24,7 +24,145 @@ $lang = [
     'quality_4_title' => 'มาตรฐานส่งออกสากล',
     'quality_4_desc' => 'ผลิตภัณฑ์ของเราได้รับการรับรองมาตรฐานสากล เช่น HACCP และ GMP เพื่อความมั่นใจในทุกการจัดส่ง',
 
-    // Footer
+    //User Dashboard
+    'welcome' => 'ยินดีต้อนรับ',
+    'dashboard_title' => 'หน้าสมาชิก',
+    'dashboard_subtitle' => 'เลือกเมนูที่คุณต้องการด้านล่างนี้',
+    'view_all_products' => 'ดูสินค้าทั้งหมด',
+    'view_all_products_desc' => 'เลือกซื้อเนื้อวัวคุณภาพพรีเมียมของเรา',
+    'check_status' => 'ตรวจสอบสถานะ',
+    'check_status_desc' => 'ติดตามสถานะคำสั่งซื้อล่าสุดของคุณ',
+    'edit_profile' => 'แก้ไขข้อมูลส่วนตัว',
+    'edit_profile_desc' => 'อัปเดตข้อมูลและรหัสผ่านของคุณ',
+    'contact_staff' => 'ติดต่อเจ้าหน้าที่',
+    'contact_staff_desc' => 'สอบถามข้อมูลเพิ่มเติมหรือแจ้งปัญหา',
+    'logout' => 'ออกจากระบบ', 
+    'edit_profile_page_title' => 'แก้ไขข้อมูลส่วนตัว',
+    'email_label' => 'อีเมล',
+    'username_label' => 'ชื่อผู้ใช้ (Username)',
+    'change_password_title' => 'เปลี่ยนรหัสผ่าน (กรอกหากต้องการเปลี่ยน)',
+    'current_password_label' => 'รหัสผ่านปัจจุบัน',
+    'current_password_placeholder' => 'กรอกรหัสผ่านปัจจุบันของคุณ',
+    'new_password_label' => 'รหัสผ่านใหม่',
+    'confirm_new_password_label' => 'ยืนยันรหัสผ่านใหม่',
+    'save_changes_button' => 'บันทึกการเปลี่ยนแปลง',
+    'update_username_success' => 'อัปเดตชื่อผู้ใช้สำเร็จแล้ว',
+    'update_profile_password_success' => 'อัปเดตข้อมูลส่วนตัวและรหัสผ่านสำเร็จ!',
+    'new_password_mismatch' => 'รหัสผ่านใหม่และการยืนยันไม่ตรงกัน',
+    'current_password_incorrect' => 'รหัสผ่านปัจจุบันไม่ถูกต้อง',
+
+    //Products 
+    'our_meats' => 'เนื้อสัตว์ของเรา',
+    'search_products_placeholder' => 'ค้นหาสินค้า',
+    'meat_type_label' => 'ประเภทเนื้อ',
+    'all_option' => 'ทั้งหมด',
+    'product_code_label' => 'รหัสสินค้า',
+    'price_label' => 'ราคา',
+    'add_to_cart_button' => 'เพิ่มลงตะกร้า',
+    'no_products_found' => 'ไม่พบสินค้าในขณะนี้', 
+
+     // Products Page
+    'login_to_add_cart' => 'เข้าสู่ระบบเพื่อเพิ่มสินค้า',
+    
+    // Product Type 
+    'product_type_t-bone' => 'ทีโบน',
+    'product_type_picanha' => 'พิคานย่า',
+    'product_type_sirloin' => 'ส่วนนอก', 
+    'product_type_tomahawk' => 'โทมาฮอว์ค',
+    'product_type_flank_steak' => 'เนื้อใบบัว',
+    'product_type_short_ribs' => 'เนื้อซี่โครง',
+    'product_type_brisket' => 'เนื้อเสือร้องไห้',
+    'product_type_minced_beef' => 'เนื้อบดพรีเมียม', 
+    'product_type_shank' => 'เนื้อน่องลาย',
+
+
+    //Order Status 
+    'order_status_page_title' => 'สถานะคำสั่งซื้อ',
+    'login_required_order_status' => 'กรุณาเข้าสู่ระบบเพื่อดูสถานะคำสั่งซื้อ',
+    'order_history_title' => 'ประวัติการสั่งซื้อ',
+    'order_id_col' => 'รหัสคำสั่งซื้อ',
+    'order_date_col' => 'วันที่สั่งซื้อ',
+    'total_col' => 'ยอดรวม',
+    'status_col' => 'สถานะ',
+    'payment_proof_col' => 'หลักฐานการชำระเงิน',
+    'upload_button' => 'อัปโหลด',
+    'view_slip_button' => 'ดูสลิป',
+    'not_applicable_dash' => '-',
+    'no_order_history' => 'คุณยังไม่มีประวัติการสั่งซื้อ',
+
+    //Order Status mapping 
+    'order_status_pending' => 'รอดำเนินการ',
+    'order_status_shipped' => 'จัดส่งแล้ว',
+    'order_status_cancelled' => 'ยกเลิก',
+    'order_status_verifying_payment' => 'รอตรวจสอบการชำระเงิน',
+    'order_status_processing' => 'กำลังเตรียมของ',
+    'order_status_completed' => 'สำเร็จ',
+    'order_status_รอการตรวจสอบ' => 'รอตรวจสอบการชำระเงิน', 
+    'order_status_จัดส่งแล้ว' => 'จัดส่งแล้ว', 
+    'order_status_รอดำเนินการ' => 'รอดำเนินการ', 
+
+    // Orders
+    'order_page_title' => 'ยืนยันคำสั่งซื้อ',
+    'login_required_order' => 'กรุณาเข้าสู่ระบบก่อนทำการสั่งซื้อ',
+    'cart_and_confirm_order_title' => 'ตะกร้าสินค้าและยืนยันคำสั่งซื้อ',
+    'per_kg_short' => 'กก.',
+    'update_button' => 'อัปเดต',
+    'delete_button' => 'ลบ',
+    'total_all' => 'รวมทั้งหมด',
+    'customer_delivery_info_title' => 'ข้อมูลผู้สั่งซื้อและที่อยู่จัดส่ง',
+    'customer_name_label' => 'ชื่อ-นามสกุล ผู้รับ',
+    'phone_number_label' => 'เบอร์โทรศัพท์ติดต่อ',
+    'email_notification_label' => 'อีเมลสำหรับรับการแจ้งเตือน',
+    'delivery_address_label' => 'ที่อยู่สำหรับจัดส่ง',
+    'confirm_order_button' => 'ยืนยันการสั่งซื้อ',
+    
+    //Payment Page
+    'payment_page_title' => 'ชำระเงิน',
+    'order_not_found' => 'ไม่พบข้อมูลคำสั่งซื้อ',
+    'payment_for_order' => 'ชำระเงินสำหรับคำสั่งซื้อ',
+    'amount_due' => 'ยอดที่ต้องชำระ',
+    'scan_qr_code' => 'สแกน QR Code นี้เพื่อชำระเงิน',
+    'promptpay_qr_code_alt' => 'QR Code พร้อมเพย์',
+    'upload_slip_instruction' => 'เมื่อชำระเงินแล้ว กรุณาอัปโหลดสลิปเพื่อยืนยัน',
+    'confirm_payment_button' => 'ยืนยันการชำระเงิน',
+
+    //Contact Page 
+    'contact_us_page_title' => 'ติดต่อเรา', 
+    'contact_us_heading' => 'ติดต่อเรา',
+    'address_heading' => 'ที่อยู่',
+    'address_line1' => 'คณะบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม',
+    'address_line2' => 'ตำบลขามเรียง อำเภอกันทรวิชัย',
+    'address_line3' => 'จังหวัดมหาสารคาม 44150',
+    'contact_info_heading' => 'ข้อมูลติดต่อ',
+    'tel_label' => 'TEL',
+    'email_label_contact' => 'EMAIL',
+    'line_official_label' => 'LINE Official',
+    'working_hours_label' => 'เวลาทำการ',
+    'working_hours_time' => 'จันทร์ - ศุกร์, 09:00 - 17:00 น.',
+    'send_message_heading' => 'ส่งข้อความถึงเรา',
+    'name_label' => 'ชื่อ-นามสกุล',
+    'email_label' => 'อีเมล',
+    'subject_label' => 'หัวข้อ',
+    'your_message_label' => 'ข้อความของคุณ',
+    'send_button' => 'ส่งข้อความ',
+    'contact_success_message' => 'ส่งข้อความเรียบร้อยแล้ว ทีมงานจะติดต่อกลับโดยเร็วที่สุด',
+    'contact_error_message' => 'เกิดข้อผิดพลาดในการส่งข้อความ',
+    'direct_access_forbidden' => 'ไม่สามารถเข้าถึงไฟล์นี้โดยตรงได้',
+
+    //Terms/Privacy 
+    'terms_page_title' => 'ข้อกำหนดในการให้บริการ', 
+    'terms_heading' => 'ข้อกำหนดและเงื่อนไข', 
+    'terms_intro' => 'โปรดอ่านข้อกำหนดและเงื่อนไขเหล่านี้อย่างละเอียดก่อนใช้บริการของเรา',
+    'terms_section1_title' => '1. การยอมรับข้อกำหนด',
+    'terms_section1_content' => 'การเข้าถึงและใช้งานเว็บไซต์ของเราถือว่าคุณยอมรับและตกลงที่จะผูกพันตามข้อกำหนดและเงื่อนไขเหล่านี้ หากคุณไม่เห็นด้วยกับส่วนใดส่วนหนึ่งของข้อกำหนดเหล่านี้ โปรดอย่าใช้บริการของเรา',
+    'terms_section2_title' => '2. การเปลี่ยนแปลงข้อกำหนด',
+    'terms_section2_content' => 'เราขอสงวนสิทธิ์ในการแก้ไขหรือแทนที่ข้อกำหนดเหล่านี้เมื่อใดก็ได้ การเปลี่ยนแปลงจะมีผลทันทีเมื่อโพสต์บนเว็บไซต์ การใช้งานบริการอย่างต่อเนื่องหลังจากการเปลี่ยนแปลงดังกล่าวจะถือว่าคุณยอมรับข้อกำหนดที่แก้ไขแล้ว',
+    'terms_section3_title' => '3. ความเป็นส่วนตัว',
+    'terms_section3_content' => 'นโยบายความเป็นส่วนตัวของเราอธิบายถึงวิธีการที่เราจัดการข้อมูลส่วนบุคคลของคุณ การใช้บริการของเราหมายถึงคุณยินยอมให้มีการรวบรวมและใช้ข้อมูลดังกล่าวตามที่ระบุในนโยบายความเป็นส่วนตัว',
+    'terms_contact_us_note' => 'หากคุณมีคำถามใดๆ เกี่ยวกับข้อกำหนดเหล่านี้ โปรดติดต่อเรา',
+
+     'cart_empty_info' => 'ตะกร้าสินค้าว่างเปล่า',
+    //Footer
     'privacy_policy' => 'นโยบายความเป็นส่วนตัว',
     'terms_of_service' => 'เงื่อนไขการบริการ',
 ];

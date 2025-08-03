@@ -1,7 +1,7 @@
 <div class="sidebar">
     <a href="admin_dashboard.php" class="sidebar-brand">
         <i class="fas fa-cogs"></i>
-        <span>Beef Export</span>
+        <span>Frozen Beef</span>
     </a>
 
     <hr class="sidebar-divider">

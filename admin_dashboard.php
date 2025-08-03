@@ -14,8 +14,8 @@ $total_orders = $result_orders->fetch_assoc()['total_orders'] ?? 0;
 $result_users = $connect->query("SELECT COUNT(id) as total_users FROM users WHERE role = 'user'");
 $total_users = $result_users->fetch_assoc()['total_users'] ?? 0;
 $latest_orders_stmt = $connect->query("SELECT id, customer_name, total_price, order_status, created_at FROM orders ORDER BY created_at DESC LIMIT 5");
-
 ?>
+
 <!DOCTYPE html>
 <html lang="th">
 <head>

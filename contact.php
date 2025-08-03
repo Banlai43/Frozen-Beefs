@@ -1,19 +1,17 @@
-<?php
-// ตั้งชื่อหน้าสำหรับแสดงผลใน header.php
-$page_title = "ติดต่อเรา";
-?>
-<?php include 'header.php'; // เรียกใช้ Header กลาง ?>
+<?php include 'header.php'; 
+$page_title = $lang['contact_us_page_title'];
+ ?>
 
 <main>
     <section class="contact-section">
         <div class="container">
-            <h2>ติดต่อเรา</h2>
+            <h2><?php echo $lang['contact_us_heading']; ?></h2>
             <div class="contact-info-grid">
                 <div class="contact-item">
-                    <h3><i class="fas fa-map-marker-alt"></i> ที่อยู่</h3>
-                    <p>คณะบัญชีและการจัดการ มหาวิทยาลัยมหาสารคาม</p>
-                    <p>ตำบลขามเรียง อำเภอกันทรวิชัย</p>
-                    <p>จังหวัดมหาสารคาม 44150</p>
+                    <h3><i class="fas fa-map-marker-alt"></i> <?php echo $lang['address_heading']; ?></h3>
+                    <p><?php echo $lang['address_line1']; ?></p>
+                    <p><?php echo $lang['address_line2']; ?></p>
+                    <p><?php echo $lang['address_line3']; ?></p>
                     <div class="map-embed">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3840.048151970258!2d103.2459956153639!3d16.24682498877065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3122a57361453267%3A0x2f33f3333467f10b!2sFaculty%20of%20Engineering%2C%20Mahasarakham%20University!5e0!3m2!1sen!2sth!4v1628854432098!5m2!1sen!2sth"
@@ -26,16 +24,16 @@ $page_title = "ติดต่อเรา";
                     </div>
                 </div>
                 <div class="contact-item">
-                    <h3><i class="fas fa-phone-alt"></i> ข้อมูลติดต่อ</h3>
-                    <p><strong>เบอร์โทรศัพท์:</strong> <a href="tel:+66987654321">+66 (0) 98 765 4321</a></p>
-                    <p><strong>อีเมล:</strong> <a href="mailto:contact@beefexportmsu.com">contact@beefexportmsu.com</a></p>
-                    <p><strong>LINE Official:</strong> @BeefExport</p>
-                    <p><strong>เวลาทำการ:</strong> จันทร์ - ศุกร์, 09:00 - 17:00 น.</p>
+                    <h3><i class="fas fa-phone-alt"></i> <?php echo $lang['contact_info_heading']; ?></h3>
+                    <p><strong><?php echo $lang['tel_label']; ?>:</strong> <a href="tel:+66987654321">+66 (0) 98 765 4321</a></p>
+                    <p><strong><?php echo $lang['email_label_contact']; ?>:</strong> <a href="mailto:contact@beefexportmsu.com">contact@beefexportmsu.com</a></p>
+                    <p><strong><?php echo $lang['line_official_label']; ?>:</strong> @BeefExport</p>
+                    <p><strong><?php echo $lang['working_hours_label']; ?>:</strong> <?php echo $lang['working_hours_time']; ?></p>
                 </div>
             </div>
 
             <div class="contact-form-section">
-                <h3>ส่งข้อความถึงเรา</h3>
+                <h3><?php echo $lang['send_message_heading']; ?></h3>
                  <?php if(isset($_SESSION['success_message'])): ?>
                     <div class="alert alert-success" style="color: green; border: 1px solid green; padding: 15px; margin-bottom: 20px; background-color: #d4edda;">
                         <?php echo $_SESSION['success_message']; unset($_SESSION['success_message']); ?>
@@ -48,26 +46,26 @@ $page_title = "ติดต่อเรา";
                 <?php endif; ?>
                 <form id="contactForm" action="submit_contact.php" method="POST">
                     <div class="form-group">
-                        <label for="contactName">ชื่อของคุณ:</label>
+                        <label for="contactName"><?php echo $lang['name_label']; ?>:</label>
                         <input type="text" id="contactName" name="contactName" required>
                     </div>
                     <div class="form-group">
-                        <label for="contactEmail">อีเมล:</label>
+                        <label for="contactEmail"><?php echo $lang['email_label']; ?>:</label>
                         <input type="email" id="contactEmail" name="contactEmail" required>
                     </div>
                     <div class="form-group">
-                        <label for="contactSubject">เรื่อง:</label>
+                        <label for="contactSubject"><?php echo $lang['subject_label']; ?>:</label>
                         <input type="text" id="contactSubject" name="contactSubject" required>
                     </div>
                     <div class="form-group">
-                        <label for="contactMessage">ข้อความของคุณ:</label>
+                        <label for="contactMessage"><?php echo $lang['your_message_label']; ?>:</label>
                         <textarea id="contactMessage" name="contactMessage" rows="6" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
+                    <button type="submit" class="btn btn-primary"><?php echo $lang['send_button']; ?></button>
                 </form>
             </div>
         </div>
     </section>
 </main>
 
-<?php include 'footer.php'; // เรียกใช้ Footer กลาง ?>
+<?php include 'footer.php'; ?>

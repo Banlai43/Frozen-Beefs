@@ -2,7 +2,7 @@
 session_start();
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') { header("Location: admin_login.php"); exit(); }
 require_once 'connect.php';
-$page_title = "จัดการคำสั่งซื้อ"; // กำหนดชื่อหน้า
+$page_title = "จัดการคำสั่งซื้อ"; 
 ?>
 <!DOCTYPE html>
 <html lang="th">

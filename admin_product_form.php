@@ -2,11 +2,10 @@
 session_start();
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') { header("Location: admin_login.php"); exit(); }
 require_once 'connect.php';
-
-// --- Logic to get product data for editing ---
+// product data for editing 
 $product = ['id' => '', 'name' => '', 'description' => '', 'price' => '', 'image_url' => '', 'product_code' => '', 'product_type' => ''];
 $form_action = 'add';
-$page_title = 'เพิ่มสินค้าใหม่'; // Default page title
+$page_title = 'เพิ่มสินค้าใหม่'; 
 
 if (isset($_GET['id']) && !empty($_GET['id'])) {
     $id = (int)$_GET['id'];

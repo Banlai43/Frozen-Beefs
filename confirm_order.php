@@ -1,7 +1,6 @@
 <?php
 $page_title = "ยืนยันรายการสั่งซื้อ";
 include 'header.php';
-
 // ตรวจสอบว่ามีข้อมูลออเดอร์ที่รอการยืนยันหรือไม่
 if (!isset($_SESSION['pending_order'])) {
     echo "<div class='container' style='text-align:center; padding: 50px;'><h2>ไม่พบข้อมูลคำสั่งซื้อ</h2><p>กรุณากลับไปที่ตะกร้าสินค้า</p><a href='order.php' class='btn btn-primary'>กลับไปตะกร้า</a></div>";
@@ -13,7 +12,6 @@ $order_data = $_SESSION['pending_order'];
 $cart_items = $order_data['cart'];
 $total_price = 0;
 $products_in_cart = [];
-
 // ดึงข้อมูลสินค้าจากฐานข้อมูล
 if (!empty($cart_items)) {
     $product_ids = array_keys($cart_items);

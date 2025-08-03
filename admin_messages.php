@@ -2,7 +2,7 @@
 session_start();
 if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') { header("Location: admin_login.php"); exit(); }
 require_once 'connect.php';
-$page_title = "ข้อความติดต่อ"; // กำหนดชื่อหน้า
+$page_title = "ข้อความติดต่อ"; 
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -13,6 +13,7 @@ $page_title = "ข้อความติดต่อ"; // กำหนดช�
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="admin-page-messages">
     <div class="admin-wrapper">
         <?php include 'admin_sidebar.php'; ?>
@@ -37,6 +38,7 @@ $page_title = "ข้อความติดต่อ"; // กำหนดช�
                                     </tr>
                                 </thead>
                                 <tbody>
+
                                     <?php
                                     $result = $connect->query("SELECT id, name, email, subject, created_at FROM messages ORDER BY created_at DESC");
                                     if ($result->num_rows > 0) {

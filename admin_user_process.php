@@ -2,18 +2,15 @@
 session_start();
 require_once 'connect.php';
 
-// ตรวจสอบสิทธิ์แอดมิน
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {        // ตรวจสอบสิทธิ์แอดมิน
     exit('Access Denied');
 }
 
-// --- จัดการการลบ ---
-if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
+if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {      // จัดการการลบ 
     $id = (int)$_GET['id'];
     $current_admin_id = $_SESSION['user_id'];
 
-    // ป้องกันแอดมินลบตัวเอง
-    if ($id === $current_admin_id) {
+    if ($id === $current_admin_id) {                            // ป้องกันแอดมินลบตัวเอง
         $_SESSION['error_message'] = "ไม่สามารถลบบัญชีของตัวเองได้";
         header("Location: admin_users.php");
         exit();
@@ -29,8 +26,8 @@ if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id']))
     exit();
 }
 
-// --- จัดการการอัปเดต ---
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'update') {
+// จัดการการอัปเดต 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] == 'update') {     
     $id = (int)$_POST['id'];
     $username = trim($_POST['username']);
     $role = $_POST['role'];
@@ -44,7 +41,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     header("Location: admin_users.php");
     exit();
 }
-
-// ถ้าไม่มี action ที่ถูกต้อง
 header("Location: admin_users.php");
 exit();

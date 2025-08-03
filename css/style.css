@@ -17,12 +17,12 @@ body {
 }
 
 h1, h2, h3, h4 {
-    color: #8B0000; /* Dark Red */
+    color: #8B0000; 
     margin-bottom: 15px;
 }
 
 a {
-    color: #DAA520; /* Goldenrod */
+    color: #DAA520; 
     text-decoration: none;
 }
 
@@ -108,7 +108,7 @@ a:hover {
     background-color: #1e7e34;
 }
 
-/* --- Header & Navigation --- */
+/* Header & Navigation */
 header {
     background: linear-gradient(to right, #8B0000, #B22222);
     color: #fff;
@@ -181,7 +181,7 @@ nav ul li a.active::after {
     align-items: center;
 }
 
-/* --- Cart Button & Count --- */
+/* Cart Button & Count */
 .cart-button {
     position: relative;
     padding-right: 15px;
@@ -199,7 +199,7 @@ nav ul li a.active::after {
     margin-left: 5px;
 }
 
-/* --- Hero Section --- */
+/* Hero Section */
 .hero-section {
     position: relative;
     height: 650px;
@@ -242,7 +242,7 @@ nav ul li a.active::after {
     border-radius: 8px;
 }
 
-/* --- Other Sections --- */
+/* Other Sections */
 .quality-section, .products-grid-section, .order-form-section, .contact-section {
     padding: 60px 0;
 }
@@ -261,7 +261,7 @@ nav ul li a.active::after {
     text-align: center;
 }
 
-/* --- Products Page --- */
+/* Products Page  */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -352,10 +352,8 @@ nav ul li a.active::after {
 }
 
 
-/*BACK-END STYLES (หลังบ้าน)     
-
-
-/* --- NEW Light & Professional Admin Theme --- */
+/*BACK-END  (หลังบ้าน)     
+/*  Professional Admin Theme  */
 :root {
     --admin-bg: #f4f7fc; 
     --sidebar-bg: #ffffff;
@@ -371,7 +369,7 @@ nav ul li a.active::after {
     display: flex;
 }
 
-/* --- Sidebar --- */
+/* Sidebar  */
 .sidebar {
     width: var(--sidebar-width);
     min-height: 100vh;
@@ -432,7 +430,7 @@ nav ul li a.active::after {
     color: var(--text-primary);
 }
 
-/* --- Active Link Style --- */
+/* Active Link Style  */
 body.admin-page-dashboard .sidebar a[href="admin_dashboard.php"],
 body.admin-page-products .sidebar a[href="admin_products.php"],
 body.admin-page-orders .sidebar a[href="admin_orders.php"],
@@ -453,7 +451,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 }
 
 
-/* --- Main Content --- */
+/*  Main Content  */
 .admin-main-content {
     margin-left: var(--sidebar-width);
     width: calc(100% - var(--sidebar-width));
@@ -471,7 +469,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     margin-bottom: 1.5rem;
 }
 
-/* --- General Components --- */
+/*  General Components  */
 .card {
     border: none;
     border-radius: 0.5rem;
@@ -494,7 +492,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     border-top: 1px solid var(--border-color);
 }
 
-/* --- Improved Cart Button --- */
+/* Improved Cart Button  */
 .cart-button-nav {
     position: relative;
     display: inline-flex;
@@ -532,7 +530,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     border: 2px solid #fff;
 }
 
-/* --- Improved User Dropdown --- */
+/*  Improved User Dropdown */
 .user-dropdown {
     position: relative;
     display: inline-block;
@@ -545,9 +543,10 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     background-color: #f8f9fa;
     color: #343a40;
     border: 1px solid #dee2e6;
-    border-radius: 25px; /* Pill shape */
+    border-radius: 25px; 
     padding: 8px 15px;
     font-weight: 600;
+    cursor: pointer; /* เพิ่ม cursor เพื่อบ่งบอกว่าคลิกได้ */
 }
 
 .user-dropdown-toggle .fa-user-circle {
@@ -560,12 +559,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     transition: transform 0.2s ease-in-out;
 }
 
-.user-dropdown:hover .user-dropdown-toggle .fa-chevron-down {
-    transform: rotate(180deg);
-}
-
 .user-dropdown-menu {
-    display: none;
     position: absolute;
     right: 0;
     top: calc(100% + 10px);
@@ -578,13 +572,18 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     padding: 0.5rem 0;
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    visibility: hidden; 
+    max-height: 0;    
+    overflow: hidden; 
+    /* ระยะเวลาการเปิด/ปิดเมนู */
+    transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s ease, visibility 0.3s ease;
 }
-
-.user-dropdown:hover .user-dropdown-menu {
-    display: block;
+/* เพิ่ม/ลบด้วย JavaScript เพื่อแสดง/ซ่อนเมนู */
+.user-dropdown-menu.show {
     opacity: 1;
     transform: translateY(0);
+    visibility: visible;
+    max-height: 300px; 
 }
 
 .user-dropdown-menu a {
@@ -615,7 +614,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     background-color: #e9ecef;
     border: 0;
 }
-/* --- Order Status Page Styles --- */
+/*  Order Status Page Styles  */
 .card.shadow-sm {
     box-shadow: 0 .125rem .25rem rgba(0,0,0,.075) !important;
 }
@@ -629,31 +628,31 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     font-size: 0.8em;
     font-weight: 600;
 }
-/* === โค้ดสำหรับปรับปรุงหน้า Products === */
+/* หน้า Products */
 
-/* 1. ทำให้ Product Card ลอยขึ้นเมื่อเมาส์ชี้ */
+/* Product Card ลอยขึ้นเมื่อเมาส์ชี้ */
 .product-card {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* เพิ่ม transition เพื่อความนุ่มนวล */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /*transition เพื่อความนุ่มนวล */
 }
 
 .product-card:hover {
-    transform: translateY(-10px); /* ทำให้การ์ดลอยขึ้น */
+    transform: translateY(-10px); /* การ์ดลอยขึ้น */
     box-shadow: 0 12px 24px rgba(0,0,0,0.15); /* เพิ่มเงาให้ชัดขึ้น */
 }
 
-/* 2. ปรับปรุง Typography และราคาสินค้าในการ์ด */
+/* ราคาสินค้าในการ์ด */
 .product-card h3 {
-    font-size: 1.5em; /* ลดขนาดให้พอดี */
+    font-size: 1.5em; 
     color: #8B0000;
-    min-height: 50px; /* กำหนดความสูงขั้นต่ำให้ชื่อสินค้าไม่ดันการ์ด */
+    min-height: 50px; 
 }
 
 .product-card .product-price {
-    font-size: 1.6em; /* ทำให้ราคาโดดเด่น */
-    color: #DAA520; /* ใช้สีทองของธีม */
+    font-size: 1.6em; 
+    color: #DAA520; 
     font-weight: bold;
     margin: 15px 0;
 }
@@ -664,7 +663,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     background-color: #fafafa;
 }
 
-/* 3. ปรับโฉมปุ่ม 'เพิ่มลงตะกร้า' ให้สวยงาม */
+/* เพิ่มลงตะกร้า */
 .add-to-cart-form {
     display: flex;
     gap: 10px;
@@ -680,23 +679,23 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 }
 
 .btn-add-cart {
-    flex-grow: 1; /* ทำให้ปุ่มขยายเต็มพื้นที่ */
-    background: linear-gradient(45deg, #28a745, #218838); /* ใช้ Gradient สีเขียว */
+    flex-grow: 1;
+    background: linear-gradient(45deg, #28a745, #218838); 
     color: white;
     border: none;
     border-radius: 6px;
     padding: 10px 15px;
-    font-size: 1rem; /* เพิ่มขนาดตัวอักษร */
+    font-size: 1rem; 
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .btn-add-cart:hover {
-    background: linear-gradient(45deg, #218838, #1e7e34); /* เข้มขึ้นเมื่อ hover */
-    transform: scale(1.05); /* ขยายเล็กน้อยเมื่อ hover */
+    background: linear-gradient(45deg, #218838, #1e7e34); 
+    transform: scale(1.05); 
 }
 
-/* 4. จัดสไตล์กล่องค้นหาและตัวกรอง */
+/* กล่องค้นหาและตัวกรอง */
 .filter-sort-controls {
     background-color: #ffffff;
     padding: 25px;
@@ -705,7 +704,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     margin-bottom: 20px;
     display: flex;
     flex-wrap: wrap;
-    gap: 25px; /* เพิ่มระยะห่าง */
+    gap: 25px; 
     align-items: center;
     box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
@@ -723,17 +722,16 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     border-radius: 6px;
     font-family: 'Kanit', sans-serif;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    min-width: 220px; /* กำหนดความกว้างขั้นต่ำ */
+    min-width: 220px; 
 }
 
 .filter-sort-controls input[type="text"]:focus,
 .filter-sort-controls select:focus {
     outline: none;
-    border-color: #DAA520; /* ใช้สีทองของธีมเมื่อ focus */
+    border-color: #DAA520; 
     box-shadow: 0 0 8px rgba(218, 165, 32, 0.25);
 }
-/* === โค้ดปรับปรุงดีไซน์หน้าสินค้า (Products Page) === */
-/* 1. สไตล์ส่วนหัว "สินค้าของเรา" และพื้นหลัง */
+/* สินค้าของเราและพื้นหลัง */
 .products-header {
     padding: 60px 20px;
     background: linear-gradient(135deg, #8B0000, #A52A2A);
@@ -750,7 +748,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     margin: 0;
 }
 
-/* 2. สไตล์กล่องค้นหาและตัวกรอง */
+/* กล่องค้นหาและตัวกรอง */
 .filter-sort-controls {
     max-width: 850px;
     margin: 40px auto 0 auto;
@@ -788,7 +786,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.2);
 }
 
-/* 3. สไตล์การ์ดสินค้า (Product Card) */
+/* การ์ดสินค้า */
 .product-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -798,7 +796,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     box-shadow: 0 15px 30px rgba(0,0,0,0.15);
 }
 
-/* 4. สไตล์ปุ่มเพิ่มลงตะกร้า */
+/* ปุ่มเพิ่มลงตะกร้า */
 .btn-add-cart {
     flex-grow: 1;
     background: linear-gradient(45deg, #28a745, #218838);
@@ -812,7 +810,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px; /* ระยะห่างระหว่างไอคอนกับข้อความ */
+    gap: 8px; 
 }
 
 .btn-add-cart:hover {
@@ -822,9 +820,9 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 
 /* (Order Page) */
 
-/* 1. จัด Layout หลักของหน้า */
+/* Layout หลักของหน้า */
 .order-form-section .container {
-    max-width: 960px; /* กำหนดความกว้างให้พอดีๆ */
+    max-width: 960px; 
 }
 
 .order-form-section h2 {
@@ -834,7 +832,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     margin-bottom: 40px;
 }
 
-/* 2. ทำให้ "ตะกร้าสินค้า" เป็นการ์ดที่สวยงาม */
+/* ตะกร้าสินค้า */
 .cart-summary {
     background-color: #ffffff;
     border-radius: 12px;
@@ -843,7 +841,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     margin-bottom: 40px;
 }
 
-/* 3. จัดสไตล์รายการสินค้าแต่ละชิ้นในตะกร้า */
+/*รายการสินค้าแต่ละชิ้นในตะกร้า */
 .cart-item-editable {
     display: flex;
     justify-content: space-between;
@@ -877,7 +875,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     font-weight: normal;
 }
 
-/* 4. ปรับปรุงปุ่ม "อัปเดต" และ "ลบ" */
+/*ปุ่ม "อัปเดต" และ "ลบ" */
 .cart-item-actions {
     display: flex;
     align-items: center;
@@ -908,7 +906,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 .btn-remove { background-color: #dc3545; }
 .btn-remove:hover { background-color: #c82333; transform: scale(1.05); }
 
-/* 5. ปรับปรุงส่วนสรุปยอดรวมและฟอร์ม */
+/* สรุปยอดรวมและฟอร์ม */
 .cart-total {
     text-align: right;
     font-size: 1.8em;
@@ -946,7 +944,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 1rem;
-    box-sizing: border-box; /* สำคัญมาก */
+    box-sizing: border-box; 
     transition: all 0.3s ease;
 }
 
@@ -956,7 +954,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.2);
 }
 
-/* 6. ปรับปรุงปุ่มยืนยันคำสั่งซื้อ */
+/* ปุ่มยืนยันคำสั่งซื้อ */
 #orderForm button[type="submit"] {
     width: 100%;
     padding: 18px;
@@ -975,7 +973,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     transform: translateY(-3px);
     box-shadow: 0 4px 15px rgba(218, 165, 32, 0.4);
 }
-/* --- Toast Notification Styles --- */
+/* Notification Styles */
 #toast-container {
     position: fixed;
     top: 20px;
@@ -987,7 +985,7 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 }
 
 .toast-notification {
-    background-color: #28a745; /* Green for success */
+    background-color: #28a745; 
     color: white;
     padding: 15px 25px;
     border-radius: 8px;
@@ -999,14 +997,14 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 }
 
 .toast-notification.error {
-    background-color: #dc3545; /* Red for error */
+    background-color: #dc3545; 
 }
 
 .toast-notification.show {
     opacity: 1;
     transform: translateX(0);
 }
-/* --- Language Switcher Styles --- */
+/* Language Switcher Styles  */
 .language-switcher {
     display: flex;
     align-items: center;
@@ -1034,4 +1032,68 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
 .language-switcher span {
     color: rgba(255,255,255,0.5);
     font-size: 1em;
+}
+
+/* Dashboard (Member) */
+
+.dashboard-main {
+    padding: 60px 20px;
+    background-color: #f8f9fa; 
+}
+
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.dashboard-header h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #8B0000;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.dashboard-card .icon {
+    font-size: 3.5rem;
+    color: #cdaa7c; 
+    margin-bottom: 25px;
+}
+
+.dashboard-card h4 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #343a40;
+}
+
+.dashboard-card p {
+    color: #6c757d;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    text-decoration: none;
+    color: inherit;
 }

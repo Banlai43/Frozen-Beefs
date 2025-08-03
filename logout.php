@@ -1,13 +1,8 @@
 <?php
 session_start();
 
-// ลบ session ทั้งหมด
-$_SESSION = array();
-
-// ทำลาย session
-session_destroy();
-
-// กลับไปยังหน้า login
-header("Location: login.php");
+$_SESSION = array();                // ลบ session ทั้งหมด
+session_destroy();                    // ทำลาย session
+header("Location: login.php");       // ส่งผู้ใช้กลับไปที่หน้า login
 exit();
 ?>

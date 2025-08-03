@@ -12,17 +12,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $new_password = $_POST['new_password'];
     $confirm_new_password = $_POST['confirm_new_password'];
 
-    // ดึงรหัสผ่านปัจจุบันจาก DB
-    $stmt_pass = $connect->prepare("SELECT password FROM users WHERE id = ?");
+    $stmt_pass = $connect->prepare("SELECT password FROM users WHERE id = ?");      // ดึงรหัสผ่านปัจจุบันจาก DB
     $stmt_pass->bind_param("i", $admin_id);
     $stmt_pass->execute();
     $user_data = $stmt_pass->get_result()->fetch_assoc();
     $stmt_pass->close();
 
-    // ตรวจสอบรหัสผ่านปัจจุบัน
-    if (password_verify($current_password, $user_data['password'])) {
-        // ตรวจสอบว่ารหัสผ่านใหม่ตรงกัน
-        if ($new_password === $confirm_new_password) {
+    if (password_verify($current_password, $user_data['password'])) {           // ตรวจสอบรหัสผ่านปัจจุบัน
+        
+        if ($new_password === $confirm_new_password) {                          // ตรวจสอบว่ารหัสผ่านใหม่ตรงกัน
             $hashed_new_password = password_hash($new_password, PASSWORD_DEFAULT);
             $stmt_update_pass = $connect->prepare("UPDATE users SET password = ? WHERE id = ?");
             $stmt_update_pass->bind_param("si", $hashed_new_password, $admin_id);

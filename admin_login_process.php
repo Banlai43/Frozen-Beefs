@@ -22,32 +22,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $result->fetch_assoc();
 
         // ตรวจสอบรหัสผ่าน
-        if (password_verify($password, $user['password'])) {
-            
-            // *** จุดสำคัญ: ตรวจสอบว่าเป็น Admin หรือไม่ ***
+        if (password_verify($password, $user['password'])) {         
+            // ตรวจสอบว่าเป็น Admin หรือไม่ 
             if ($user['role'] === 'admin') {
-                // หากเป็น Admin ให้สร้าง Session และส่งไปหน้า Dashboard ของ Admin
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role'] = $user['role']; // เก็บ role ไว้ใน session ด้วย
                 header("Location: admin_dashboard.php");
                 exit();
             } else {
-                // ถ้าเป็น User ธรรมดา แต่พยายามล็อกอินหน้า Admin ให้แจ้งว่าผิดพลาด
+                // ถ้าเป็น User แจ้งว่าผิดพลาด
                 $_SESSION['error_message'] = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
                 header("Location: admin_login.php");
                 exit();
             }
 
         } else {
-            // รหัสผ่านไม่ถูกต้อง
-            $_SESSION['error_message'] = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
+            $_SESSION['error_message'] = "อีเมลหรือรหัสผ่านไม่ถูกต้อง"; // รหัสผ่านไม่ถูกต้อง
             header("Location: admin_login.php");
             exit();
         }
     } else {
-        // ไม่พบอีเมลในระบบ
-        $_SESSION['error_message'] = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
+        $_SESSION['error_message'] = "อีเมลหรือรหัสผ่านไม่ถูกต้อง";// ไม่พบอีเมลในระบบ
         header("Location: admin_login.php");
         exit();
     }

@@ -8,8 +8,7 @@ if ($order_id === 0) {
     header("Location: admin_orders.php");
     exit();
 }
-
-// อัปเดตสถานะ ถ้ามีการส่งฟอร์มมา
+// อัปเดตสถานะ ถ้ามีการส่งฟอร์ม
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $new_status = $_POST['new_status'];
     $update_stmt = $connect->prepare("UPDATE orders SET order_status = ? WHERE id = ?");
@@ -18,19 +17,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
     $update_stmt->close();
     $_SESSION['success_message'] = "อัปเดตสถานะออเดอร์ #$order_id เรียบร้อยแล้ว";
 }
-
 // ดึงข้อมูลออเดอร์หลัก
 $stmt = $connect->prepare("SELECT * FROM orders WHERE id = ?");
 $stmt->bind_param("i", $order_id);
 $stmt->execute();
 $order = $stmt->get_result()->fetch_assoc();
 $stmt->close();
-
 if (!$order) {
     header("Location: admin_orders.php");
     exit();
 }
-
 // ดึงรายการสินค้าในออเดอร์
 $items_stmt = $connect->prepare(
     "SELECT oi.quantity, oi.price_per_unit, p.name as product_name, p.product_code
@@ -42,9 +38,9 @@ $items_stmt->bind_param("i", $order_id);
 $items_stmt->execute();
 $order_items = $items_stmt->get_result();
 $items_stmt->close();
-
 $page_title = "รายละเอียดคำสั่งซื้อ #" . $order['id'];
 ?>
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -61,9 +57,8 @@ $page_title = "รายละเอียดคำสั่งซื้อ #" .
             <?php include 'admin_navbar.php'; ?>
             <div class="p-4">
                 <a href="admin_orders.php" class="btn btn-secondary mb-3">
-                    <i class="fas fa-arrow-left"></i> กลับไปหน้ารายการ
-                </a>
-
+                    <i class="fas fa-arrow-left"></i> กลับไปหน้ารายการ </a>
+                
                 <?php if(isset($_SESSION['success_message'])): ?>
                     <div class="alert alert-success"><?php echo $_SESSION['success_message']; unset($_SESSION['success_message']); ?></div>
                 <?php endif; ?>

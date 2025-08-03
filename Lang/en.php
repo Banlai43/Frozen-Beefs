@@ -1,6 +1,6 @@
 <?php
 $lang = [
-    // Navigation
+    //Navigation
     'home' => 'Home',
     'products' => 'Products',
     'contact_us' => 'Contact Us',
@@ -8,13 +8,13 @@ $lang = [
     'login' => 'Login',
     'admin_login' => 'Admin',
 
-    // Hero Section
-    'hero_title' => 'The Finest Quality Frozen Beef for Export',
+    // Index Page
+    'hero_title' => 'The ultimate in frozen beef quality for premium freshness',
     'hero_subtitle' => 'We select premium grade beef from internationally standardized farms, processed with modern freezing to maintain freshness and excellent taste.',
     'view_products' => 'View All Products',
 
-    // Index - Quality Section
-    'quality_title' => 'Why Choose Prime Beef Export?',
+    //Quality Section 
+    'quality_title' => 'Why Choose Frozen Beef?',
     'quality_1_title' => 'Quality Sourced',
     'quality_1_desc' => 'Our beef comes from certified farms with world-class animal husbandry standards to ensure the best quality and hygiene.',
     'quality_2_title' => 'Modern Freezing Process',
@@ -24,9 +24,146 @@ $lang = [
     'quality_4_title' => 'International Export Standards',
     'quality_4_desc' => 'Our products are certified with international standards such as HACCP and GMP, ensuring confidence in every shipment.',
 
-    // Footer
+    // User Dashboard
+    'welcome' => 'Welcome',
+    'dashboard_title' => 'Member Dashboard',
+    'dashboard_subtitle' => 'Please select a menu option below.',
+    'view_all_products' => 'View All Products',
+    'view_all_products_desc' => 'Browse our premium quality beef.',
+    'check_status' => 'Check Order Status',
+    'check_status_desc' => 'Track the status of your recent orders.',
+    'edit_profile' => 'Edit Profile',
+    'edit_profile_desc' => 'Update your information and password.',
+    'contact_staff' => 'Contact Staff',
+    'contact_staff_desc' => 'Inquire for more information or report an issue.',
+    'logout' => 'Logout',
+    'edit_profile_page_title' => 'Edit Profile',
+    'email_label' => 'Email',
+    'username_label' => 'Username',
+    'change_password_title' => 'Change Password (fill if you want to change)',
+    'current_password_label' => 'Current Password',
+    'current_password_placeholder' => 'Enter your current password',
+    'new_password_label' => 'New Password',
+    'confirm_new_password_label' => 'Confirm New Password',
+    'save_changes_button' => 'Save Changes',
+    'update_username_success' => 'Username updated successfully!',
+    'update_profile_password_success' => 'Profile and password updated successfully!',
+    'new_password_mismatch' => 'New password and confirmation do not match',
+    'current_password_incorrect' => 'Current password is incorrect',
+
+    //Products Page
+    'our_meats' => 'Our Meats',
+    'search_products_placeholder' => 'Search for products',
+    'meat_type_label' => 'Meat type',
+    'all_option' => 'ALL',
+    'product_code_label' => 'Product code',
+    'price_label' => 'Price',
+    'add_to_cart_button' => 'Add to cart',
+    'no_products_found' => 'No products found at the moment', 
+    
+
+    // Product Type Translation 
+    'product_type_t-bone' => 'T-Bone',
+    'product_type_picanha' => 'Picanha',
+    'product_type_sirloin' => 'Sirloin', 
+    'product_type_tomahawk' => 'Tomahawk',
+    'product_type_flank_steak' => 'Flank Steak',
+    'product_type_short_ribs' => 'Short Ribs',
+    'product_type_brisket' => 'Brisket',
+    'product_type_minced_beef' => 'Minced Beef', 
+    'product_type_shank' => 'Shank',
+     //Products Page
+    'login_to_add_cart' => 'Login to Add to Cart',
+
+    //Order Status 
+    'order_status_page_title' => 'Order Status',
+    'login_required_order_status' => 'Please log in to view order status',
+    'order_history_title' => 'Order History',
+    'order_id_col' => 'Order ID',
+    'order_date_col' => 'Order Date',
+    'total_col' => 'Total',
+    'status_col' => 'Status',
+    'payment_proof_col' => 'Payment Proof',
+    'upload_button' => 'Upload',
+    'view_slip_button' => 'View Slip',
+    'not_applicable_dash' => '-',
+    'no_order_history' => 'You have no order history',
+
+    //Order Status mapping 
+    'order_status_pending' => 'Pending',
+    'order_status_shipped' => 'Shipped',
+    'order_status_cancelled' => 'Cancelled',
+    'order_status_verifying_payment' => 'Verifying Payment',
+    'order_status_processing' => 'Processing',
+    'order_status_completed' => 'Completed',
+    // key สำหรับTH ที่มาจากDB (ถ้ามี)
+    'order_status_รอการตรวจสอบ' => 'Verifying Payment', 
+    'order_status_จัดส่งแล้ว' => 'Shipped', 
+    'order_status_รอดำเนินการ' => 'Pending', 
+
+    //Order Page
+    'order_page_title' => 'Confirm Order',
+    'login_required_order' => 'Please log in before placing an order',
+    'cart_and_confirm_order_title' => 'Shopping Cart & Order Confirmation',
+    'per_kg_short' => 'KG.',
+    'update_button' => 'Update',
+    'delete_button' => 'Delete',
+    'total_all' => 'Total',
+    'customer_delivery_info_title' => 'Customer & Delivery Information',
+    'customer_name_label' => 'Recipient Name',
+    'phone_number_label' => 'Contact Phone Number',
+    'email_notification_label' => 'Email for Notifications',
+    'delivery_address_label' => 'Delivery Address',
+    'confirm_order_button' => 'Confirm Order',
+    
+    //Payment
+    'payment_page_title' => 'Payment',
+    'order_not_found' => 'Order data not found',
+    'payment_for_order' => 'Payment for Order',
+    'amount_due' => 'Amount Due',
+    'scan_qr_code' => 'Scan this QR Code to pay',
+    'promptpay_qr_code_alt' => 'PromptPay QR Code',
+    'upload_slip_instruction' => 'Once paid, please upload the slip for confirmation',
+    'confirm_payment_button' => 'Confirm Payment',
+
+    //Contact
+    'contact_us_page_title' => 'Contact Us', 
+    'contact_us_heading' => 'Contact Us',
+    'address_heading' => 'Address',
+    'address_line1' => 'Faculty of Accountancy and Management, Mahasarakham University',
+    'address_line2' => 'Khamriang Sub-district, Kantarawichai District',
+    'address_line3' => 'Maha Sarakham Province 44150',
+    'contact_info_heading' => 'Contact Information',
+    'tel_label' => 'TEL',
+    'email_label_contact' => 'EMAIL',
+    'line_official_label' => 'LINE Official',
+    'working_hours_label' => 'Working Hours',
+    'working_hours_time' => 'Mon - Fri, 09:00 - 17:00',
+    'send_message_heading' => 'Send us a message',
+    'name_label' => 'Name',
+    'email_label' => 'Email',
+    'subject_label' => 'About what?',
+    'your_message_label' => 'Your message',
+    'send_button' => 'Send',
+    'contact_success_message' => 'Message sent successfully! Our team will contact you shortly.',
+    'contact_error_message' => 'An error occurred while sending your message',
+    'direct_access_forbidden' => 'Direct file access is forbidden',
+
+    //Terms/Privacy
+    'terms_page_title' => 'Terms of Service', 
+    'terms_heading' => 'Terms and Conditions', 
+    'terms_intro' => 'Please read these terms and conditions carefully before using our service.',
+    'terms_section1_title' => '1. Acceptance of Terms',
+    'terms_section1_content' => 'By accessing and using our website, you accept and agree to be bound by these Terms and Conditions. If you disagree with any part of the terms, then you may not access the Service.',
+    'terms_section2_title' => '2. Changes to Terms',
+    'terms_section2_content' => 'We reserve the right to modify or replace these Terms at any time. Changes will be effective immediately upon posting on the website. Your continued use of the Service after such changes constitutes your acceptance of the revised Terms.',
+    'terms_section3_title' => '3. Privacy',
+    'terms_section3_content' => 'Our Privacy Policy describes how we handle your personal information. By using our Service, you consent to the collection and use of this information as described in the Privacy Policy.',
+    'terms_contact_us_note' => 'If you have any questions about these Terms, please contact us.',
+   
+    'cart_empty_info' => 'Your cart is empty',
+     //Footer 
     'privacy_policy' => 'Privacy Policy',
     'terms_of_service' => 'Terms of Service',
-
 ];
 ?>

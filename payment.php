@@ -1,34 +1,27 @@
 <?php
-$page_title = "ชำระเงิน";
 include 'header.php';
-
+$page_title = $lang['payment_page_title']; 
 // ตรวจสอบว่ามี order_id ส่งมาหรือไม่
 if (!isset($_GET['order_id'])) {
-    echo "<p class='text-center'>ไม่พบข้อมูลคำสั่งซื้อ</p>";
+    echo "<p class='text-center'>" . $lang['order_not_found'] . "</p>"; 
     include 'footer.php';
     exit();
 }
 $order_id = (int)$_GET['order_id'];
-
-// ดึงข้อมูลยอดรวมของออเดอร์จาก DB
-$stmt = $connect->prepare("SELECT total_price FROM orders WHERE id = ?");
+$stmt = $connect->prepare("SELECT total_price FROM orders WHERE id = ?");       // ดึงข้อมูลยอดรวมของออเดอร์จาก DB
 $stmt->bind_param("i", $order_id);
 $stmt->execute();
 $result = $stmt->get_result();
 $order = $result->fetch_assoc();
 
 if (!$order) {
-    echo "<p class='text-center'>ไม่พบข้อมูลคำสั่งซื้อ</p>";
+    echo "<p class='text-center'>" . $lang['order_not_found'] . "</p>"; 
     include 'footer.php';
     exit();
 }
-
 $total_price = $order['total_price'];
-
-// *** แก้ไขเป็นเบอร์พร้อมเพย์ของคุณ ***
 $promptpay_id = "0934457164"; 
 $qr_code_url = "https://promptpay.io/{$promptpay_id}/{$total_price}.png";
-
 ?>
 
 <style>
@@ -42,21 +35,21 @@ $qr_code_url = "https://promptpay.io/{$promptpay_id}/{$total_price}.png";
 </style>
 
 <div class="payment-container">
-    <h2>ชำระเงินสำหรับคำสั่งซื้อ #<?php echo $order_id; ?></h2>
-    <p>ยอดที่ต้องชำระ</p>
+    <h2><?php echo $lang['payment_for_order']; ?> #<?php echo $order_id; ?></h2>
+    <p><?php echo $lang['amount_due']; ?></p>
     <div class="price">฿<?php echo number_format($total_price, 2); ?></div>
     
-    <p>สแกน QR Code นี้เพื่อชำระเงิน</p>
-    <img src="<?php echo $qr_code_url; ?>" alt="PromptPay QR Code">
+    <p><?php echo $lang['scan_qr_code']; ?></p>
+    <img src="<?php echo $qr_code_url; ?>" alt="<?php echo $lang['promptpay_qr_code_alt']; ?>">
 
     <hr style="margin: 30px 0;">
 
     <form action="upload_slip.php" method="POST" enctype="multipart/form-data" class="upload-form">
         <input type="hidden" name="order_id" value="<?php echo $order_id; ?>">
-        <label for="slip_image">เมื่อชำระเงินแล้ว กรุณาอัปโหลดสลิปเพื่อยืนยัน</label>
+        <label for="slip_image"><?php echo $lang['upload_slip_instruction']; ?></label>
         <input type="file" id="slip_image" name="slip_image" accept="image/*" required>
         <br>
-        <button type="submit" class="btn-submit-slip">ยืนยันการชำระเงิน</button>
+        <button type="submit" class="btn-submit-slip"><?php echo $lang['confirm_payment_button']; ?></button>
     </form>
 </div>
 

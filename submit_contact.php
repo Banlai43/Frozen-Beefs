@@ -1,6 +1,6 @@
 <?php
-// submit_contact.php (ปลอดภัย)
 session_start();
+include 'header.php';
 require('connect.php');
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -9,22 +9,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $subject = $_POST['contactSubject'];
     $message = $_POST['contactMessage'];
 
-    // ใช้ Prepared Statements เพื่อป้องกัน SQL Injection
     $stmt = $connect->prepare("INSERT INTO messages (name, email, subject, message) VALUES (?, ?, ?, ?)");
-    // 'ssss' หมายถึงตัวแปร 4 ตัวเป็นชนิด String
-    $stmt->bind_param("ssss", $name, $email, $subject, $message);
+    $stmt->bind_param("ssss", $name, $email, $subject, $message);        // ssss ตัวแปร 4 ตัวเป็นString
 
     if ($stmt->execute()) {
-        $_SESSION['success_message'] = "ส่งข้อความเรียบร้อยแล้ว ทีมงานจะติดต่อกลับโดยเร็วที่สุด";
+        $_SESSION['success_message'] = $lang['contact_success_message']; 
     } else {
-        $_SESSION['error_message'] = "เกิดข้อผิดพลาดในการส่งข้อความ: " . $stmt->error;
+        $_SESSION['error_message'] = $lang['contact_error_message'] . ": " . $stmt->error; 
     }
     $stmt->close();
-    // เปลี่ยนลิงก์ไปที่ contact.php
     header("Location: contact.php");
     exit();
 
 } else {
-    echo "ไม่สามารถเข้าถึงไฟล์นี้โดยตรงได้";
+    echo $lang['direct_access_forbidden'] ?? "ไม่สามารถเข้าถึงไฟล์นี้โดยตรงได้"; 
 }
 ?>

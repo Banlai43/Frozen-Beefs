@@ -10,8 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['slip_image']) && isset($_POST['order_id'])) {
     $order_id = (int)$_POST['order_id'];
     $user_id = $_SESSION['user_id'];
-
-    // --- ตรวจสอบว่าเป็นเจ้าของออเดอร์จริง ---
+    // ตรวจสอบว่าเป็นเจ้าของออเดอร์จริง
     $stmt = $connect->prepare("SELECT id FROM orders WHERE id = ? AND user_id = ?");
     $stmt->bind_param("ii", $order_id, $user_id);
     $stmt->execute();
@@ -23,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['slip_image']) && iss
     }
     $stmt->close();
 
-    // --- จัดการการอัปโหลดไฟล์ ---
     if ($_FILES['slip_image']['error'] === UPLOAD_ERR_OK) {
         $target_dir = "uploads/slips/";
         if (!is_dir($target_dir)) {
@@ -34,9 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['slip_image']) && iss
         $new_filename = "slip_" . $order_id . "_" . time() . "." . strtolower($file_extension);
         $target_file = $target_dir . $new_filename;
 
-        // ย้ายไฟล์
         if (move_uploaded_file($_FILES["slip_image"]["tmp_name"], $target_file)) {
-            // อัปเดตฐานข้อมูล
+            // อัปเดตDB
             $update_stmt = $connect->prepare("UPDATE orders SET payment_slip = ?, order_status = 'Verifying Payment' WHERE id = ?");
             $update_stmt->bind_param("si", $target_file, $order_id);
             $update_stmt->execute();
