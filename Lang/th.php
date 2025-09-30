@@ -64,6 +64,10 @@ $lang = [
      // Products Page
     'login_to_add_cart' => 'เข้าสู่ระบบเพื่อเพิ่มสินค้า',
     
+    'sort_by_price' => 'เรียงตามราคา',
+    'sort_default' => 'ปกติ',
+    'sort_price_low_high' => 'ต่ำ → สูง',
+    'sort_price_high_low' => 'สูง → ต่ำ',
     // Product Type 
     'product_type_t-bone' => 'ทีโบน',
     'product_type_picanha' => 'พิคานย่า',

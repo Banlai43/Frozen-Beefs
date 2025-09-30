@@ -1097,3 +1097,284 @@ body.admin-page-settings .sidebar a[href="admin_settings.php"] .fas {
     text-decoration: none;
     color: inherit;
 }
+
+
+/* Enhanced Single Sort Button Styles  */
+.price-sort-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.single-sort-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 28px;
+    border: none;
+    background: linear-gradient(145deg, #ffffff, #f0f2f5);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    position: relative;
+    overflow: hidden;
+    min-width: 240px;
+    justify-content: space-between;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+    border: 2px solid transparent;
+}
+
+/* Animated background gradient */
+.single-sort-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255,255,255,0.8), 
+        transparent
+    );
+    transition: left 0.8s ease;
+}
+
+.single-sort-btn:hover::before {
+    left: 100%;
+}
+
+/* Floating effect on hover */
+.single-sort-btn:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.2),
+        0 0 20px rgba(218, 165, 32, 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    border-color: rgba(218, 165, 32, 0.5);
+}
+
+/* Different states with vibrant colors and effects */
+.single-sort-btn.sort-default {
+    background: linear-gradient(145deg, #667eea, #764ba2);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.single-sort-btn.sort-default:hover {
+    background: linear-gradient(145deg, #764ba2, #667eea);
+    box-shadow: 
+        0 20px 40px rgba(102, 126, 234, 0.4),
+        0 0 30px rgba(118, 75, 162, 0.6);
+}
+
+.single-sort-btn.sort-low-high {
+    background: linear-gradient(145deg, #11998e, #38ef7d);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    animation: pulseGreen 3s infinite;
+}
+
+.single-sort-btn.sort-low-high:hover {
+    background: linear-gradient(145deg, #38ef7d, #11998e);
+    box-shadow: 
+        0 20px 40px rgba(17, 153, 142, 0.5),
+        0 0 40px rgba(56, 239, 125, 0.7);
+}
+
+.single-sort-btn.sort-high-low {
+    background: linear-gradient(145deg, #ee0979, #ff6a00);
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    animation: pulseOrange 3s infinite;
+}
+
+.single-sort-btn.sort-high-low:hover {
+    background: linear-gradient(145deg, #ff6a00, #ee0979);
+    box-shadow: 
+        0 20px 40px rgba(238, 9, 121, 0.5),
+        0 0 40px rgba(255, 106, 0, 0.7);
+}
+
+/* Enhanced icon with 3D effect */
+.single-sort-btn i {
+    font-size: 20px;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    padding: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+}
+
+.single-sort-btn:hover i {
+    transform: scale(1.3) rotate(360deg);
+    background: rgba(255,255,255,0.3);
+}
+
+/* Specialized icon animations for each state */
+.single-sort-btn.sort-low-high i {
+    animation: floatUp 2s ease-in-out infinite;
+}
+
+.single-sort-btn.sort-high-low i {
+    animation: floatDown 2s ease-in-out infinite;
+}
+
+.single-sort-btn.sort-default i {
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+/* Enhanced sort indicator with glassmorphism */
+.sort-indicator {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 4px 15px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Particle effect container */
+.single-sort-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s ease;
+    pointer-events: none;
+}
+
+.single-sort-btn:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+/* Click ripple effect */
+.single-sort-btn:active {
+    transform: translateY(-4px) scale(0.98);
+    transition: all 0.1s ease;
+}
+
+/* Advanced animations */
+@keyframes pulseGreen {
+    0%, 100% { 
+        box-shadow: 
+            0 8px 25px rgba(17, 153, 142, 0.3),
+            0 0 20px rgba(56, 239, 125, 0.2);
+    }
+    50% { 
+        box-shadow: 
+            0 12px 35px rgba(17, 153, 142, 0.5),
+            0 0 40px rgba(56, 239, 125, 0.4);
+    }
+}
+
+@keyframes pulseOrange {
+    0%, 100% { 
+        box-shadow: 
+            0 8px 25px rgba(238, 9, 121, 0.3),
+            0 0 20px rgba(255, 106, 0, 0.2);
+    }
+    50% { 
+        box-shadow: 
+            0 12px 35px rgba(238, 9, 121, 0.5),
+            0 0 40px rgba(255, 106, 0, 0.4);
+    }
+}
+
+@keyframes floatUp {
+    0%, 100% { transform: translateY(0) scale(1.3); }
+    50% { transform: translateY(-8px) scale(1.4); }
+}
+
+@keyframes floatDown {
+    0%, 100% { transform: translateY(0) scale(1.3); }
+    50% { transform: translateY(8px) scale(1.4); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1.3); }
+    25% { transform: rotate(5deg) scale(1.35); }
+    75% { transform: rotate(-5deg) scale(1.35); }
+}
+
+/* Loading animation during sort */
+.single-sort-btn.sorting {
+    pointer-events: none;
+}
+
+.single-sort-btn.sorting i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Enhanced product card animations */
+.product-card.sorting {
+    opacity: 0.6;
+    transform: scale(0.95) rotateY(5deg);
+    transition: all 0.3s ease;
+}
+
+.product-card.sorted {
+    animation: slideInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9) rotateX(10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+    }
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .single-sort-btn {
+        width: 100%;
+        min-width: auto;
+        padding: 18px 24px;
+        font-size: 15px;
+    }
+    
+    .single-sort-btn i {
+        font-size: 18px;
+    }
+    
+    .filter-sort-controls {
+        padding: 20px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .single-sort-btn.sort-default {
+        background: linear-gradient(145deg, #2d3748, #4a5568);
+    }
+}

@@ -8,22 +8,16 @@
                     <div class="search-box">
                         <input type="text" id="searchProduct" placeholder="<?php echo $lang['search_products_placeholder']; ?>" onkeyup="filterProducts()">
                     </div>
-                    <div class="filter-group">
-                        <label for="meatType"><?php echo $lang['meat_type_label']; ?>:</label>
-                        <select id="meatType" onchange="filterProducts()">
-                            <option value="all"><?php echo $lang['all_option']; ?></option>
-                            <?php
-                            // ดึงประเภทสินค้าจากฐานข้อมูล
-                            $type_query = "SELECT DISTINCT product_type FROM products WHERE product_type IS NOT NULL AND product_type != '' ORDER BY product_type";
-                            $type_result = $connect->query($type_query);
-                            while($type_row = $type_result->fetch_assoc()){
-                                $original_db_value = $type_row['product_type'];
-                                $product_type_key = str_replace(' ', '_', strtolower($original_db_value));
-                                $display_text = $lang['product_type_' . $product_type_key] ?? htmlspecialchars($original_db_value);
-                                echo '<option value="' . htmlspecialchars($original_db_value) . '">' . $display_text . '</option>';
-                            }
-                            ?>
-                        </select>
+                    
+                    <!-- ปุ่มเรียงราคาแบบปุ่มเดียว -->
+                    <div class="price-sort-group">
+                        <button type="button" class="single-sort-btn" id="sortButton" onclick="cycleSortMode()">
+                            <i class="fas fa-sort" id="sortIcon"></i>
+                            <span id="sortText"><?php echo $_SESSION['lang'] === 'en' ? 'Sort by Price' : 'เรียงตามราคา'; ?></span>
+                            <div class="sort-indicator" id="sortIndicator">
+                                <span class="indicator-text"><?php echo $_SESSION['lang'] === 'en' ? 'Default' : 'ปกติ'; ?></span>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -38,7 +32,11 @@
                     if ($result->num_rows > 0) {
                         while($row = $result->fetch_assoc()) {
                     ?>
-                            <div class="product-card" data-type="<?php echo htmlspecialchars(strtolower($row['product_type'])); ?>" data-name="<?php echo htmlspecialchars(strtolower($row['name'])); ?>">
+                            <div class="product-card" 
+                                 data-type="<?php echo htmlspecialchars(strtolower($row['product_type'])); ?>" 
+                                 data-name="<?php echo htmlspecialchars(strtolower($row['name'])); ?>"
+                                 data-price="<?php echo $row['price']; ?>"
+                                 data-id="<?php echo $row['id']; ?>">
                                 <img src="<?php echo htmlspecialchars($row['image_url']); ?>" alt="<?php echo htmlspecialchars($row['name']); ?>">
                                 <h3><?php echo htmlspecialchars($row['name']); ?></h3>
                                 <p class="product-id"><?php echo $lang['product_code_label']; ?>: <?php echo htmlspecialchars($row['product_code']); ?></p>

@@ -61,7 +61,10 @@ $lang = [
     'add_to_cart_button' => 'Add to cart',
     'no_products_found' => 'No products found at the moment', 
     
-
+    'sort_by_price' => 'Sort by Price',
+    'sort_default' => 'Default',
+    'sort_price_low_high' => 'Low to High',
+    'sort_price_high_low' => 'High to Low',
     // Product Type Translation 
     'product_type_t-bone' => 'T-Bone',
     'product_type_picanha' => 'Picanha',
